@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ajimeera Sai Ram — Portfolio</title>
+  <style>
+    /* ===== Reset & base ===== */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#0ea5a3;
+      --accent2:#6ee7b7;
+      --muted:#9aa5b1;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      --max-w:1100px;
+      --ff: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--ff);
+      background: linear-gradient(180deg, #071422 0%, #071428 40%, #071321 100%);
+      color:#e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--max-w);}
+
+    /* ===== Header / nav ===== */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px; background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#062021;
+      box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    }
+    nav ul{display:flex;gap:12px;list-style:none}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:10px 12px;
+      border-radius:10px;
+      transition:all .18s ease;
+      font-size:0.95rem;
+    }
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* ===== Hero ===== */
+    .hero{
+      background: linear-gradient(90deg, rgba(14,165,163,0.06), rgba(110,231,183,0.03));
+      border-radius:var(--radius);
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:center;
+      box-shadow: 0 8px 30px rgba(2,8,23,0.6);
+      margin-bottom:24px;
+    }
+    .hero-left h1{
+      font-size:2rem;
+      margin-bottom:6px;
+    }
+    .hero-left h1 span{color:var(--accent2); font-weight:800}
+    .hero-left p{color:var(--muted); margin-bottom:14px}
+    .cta-row{display:flex;gap:10px;align-items:center}
+    .btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#062021;
+      box-shadow:0 8px 20px rgba(14,165,163,0.12);
+    }
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .hero-right{
+      display:flex;align-items:center;justify-content:center;
+    }
+    .profile-card{
+      width:260px;border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(2,8,23,0.5);
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .profile-img{
+      width:140px;height:140px;border-radius:12px;object-fit:cover;margin:0 auto 12px;display:block;
+      border:3px solid rgba(255,255,255,0.04);
+    }
+    .profile-name{font-weight:800;margin-bottom:4px}
+    .profile-role{color:var(--muted);font-size:0.95rem;margin-bottom:8px}
+    .profile-contact{font-size:0.88rem;color:var(--muted);margin-bottom:10px}
+    .socials{display:flex;justify-content:center;gap:10px}
+
+    /* ===== Main content columns ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    /* Cards */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 8px 24px rgba(2,8,23,0.5);
+    }
+    .sub-title{color:var(--accent2);font-weight:800;margin-bottom:10px;font-size:1.05rem}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{
+      background:var(--glass);
+      padding:10px 12px;border-radius:10px;font-weight:700;font-size:0.92rem;color:#e6f9f2;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Experience & Projects */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .item{padding:12px;border-radius:10px;background:var(--glass-2);border:1px solid rgba(255,255,255,0.02)}
+    .item h4{margin-bottom:6px}
+    .meta{font-size:0.85rem;color:var(--muted);margin-bottom:8px}
+
+    /* Education table */
+    .edu-list{display:flex;flex-direction:column;gap:8px}
+    .edu{display:flex;justify-content:space-between;gap:12px;padding:10px;border-radius:8px;background:var(--glass);align-items:center}
+    .edu .left{font-weight:700}
+    .edu .right{color:var(--muted);font-size:0.9rem}
+
+    /* Contact card */
+    .contact-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+    .contact-card a{color:var(--accent2);text-decoration:none;font-weight:700}
+
+    /* Footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero, .grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      body{padding:20px}
+    }
+    @media (max-width:520px){
+      .profile-card{width:100%}
+      .profile-img{width:120px;height:120px}
+      .hero-left h1{font-size:1.5rem}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .small{font-size:0.88rem}
+    .link-inline{color:var(--accent1);text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">ASR</div>
+        <div>
+          <div style="font-weight:800">Ajimeera Sai Ram</div>
+          <div style="color:var(--muted);font-size:0.9rem">B.E (CSE - AIML) • ML & Web Enthusiast</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="header">
+      <div class="hero-left">
+        <h1>Hello — I'm <span>Ajimeera Sai Ram</span></h1>
+        <p>A final-year B.E. student in Computer Science & Engineering (Artificial Intelligence & Machine Learning) at Neil Gogte Institute of Technology (NGIT), building ML systems and intuitive web interfaces.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="#projects">See projects</a>
+        </div>
+        <div style="margin-top:12px;color:var(--muted);font-size:0.92rem">
+          <strong>Tagline:</strong> Building intelligent, user-friendly applications that solve real problems.
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="profile-card">
+          <!-- IMAGE: preferred local path is the one you mentioned.
+               Replace the src below with either:
+               1) "sai ram 0000.jpg" if you place the file beside index.html, or
+               2) the full Windows path you gave (browsers usually can't load C:\ paths when served), or
+               3) upload the image to your hosting and use the hosted URL.
+               Developer container path (for this environment): /mnt/data/fe705baf-f457-49ef-8d8f-e2eccad89c9f.jpg
+          -->
+          <img class="profile-img" src="sai ram 0000.jpg" alt="Ajimeera Sai Ram — Photo" onerror="this.onerror=null; this.src='https://via.placeholder.com/280x280/0ea5a3/ffffff?text=Ajimeera+Sai+Ram'">
+          <div class="profile-name">Ajimeera Sai Ram</div>
+          <div class="profile-role">B.E (CSE - AIML) • ML Engineer in training</div>
+          <div class="profile-contact small">📧 <a class="link-inline" href="mailto:sairamajimeera@gmail.com">sairamajimeera@gmail.com</a></div>
+          <div class="profile-contact small">📞 <a class="link-inline" href="tel:+917893417414">+91 78934 17414</a></div>
+          <div class="socials" style="margin-top:8px">
+            <a class="link-inline" href="https://linkedin.com/in/ajimeera-sai-ram" target="_blank" rel="noopener">LinkedIn</a>
+            <span style="color:var(--muted)">•</span>
+            <a class="link-inline" href="https://github.com/ajimeera" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div style="margin-top:12px">
+            <!-- Replace 'sai_ram_resume.pdf' with your actual resume file path -->
+            <a href="RESUME.pdf" download class="btn" style="padding:8px 12px;font-size:0.95rem">Download Resume</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- GRID: Left content + right sidebar -->
+    <main class="grid" role="main" aria-labelledby="mainheading">
+
+      <!-- LEFT: main content -->
+      <section>
+        <!-- ABOUT -->
+        <div class="card" id="about" style="margin-bottom:14px">
+          <div class="sub-title">About Me</div>
+          <p class="small muted" style="margin-bottom:12px">
+            I am Ajimeera Sai Ram from Hyderabad — currently pursuing B.E. in Computer Science & Engineering (AI & ML) at Neil Gogte Institute of Technology, Hyderabad. I have a strong cross-disciplinary background with a Diploma in Mechanical Engineering and hands-on experience building ML models and mechanical prototypes. I enjoy combining engineering principles with data-driven methods to design practical, user-centered solutions.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div class="skill">Java</div>
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">C++</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Machine Learning</div>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="card" id="experience" style="margin-bottom:14px">
+          <div class="sub-title">Experience</div>
+          <div class="timeline">
+            <div class="item">
+              <h4>Intern — Central Institute of Tool Design, Balanagar</h4>
+              <div class="meta">Diploma Trainee | June 2022 – Dec 2022</div>
+              <div class="small muted">Worked on practical tooling and CAD-based design processes. Gained exposure to manufacturing workflows and quality checks used in tool design.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="card" id="projects" style="margin-bottom:14px">
+          <div class="sub-title">Selected Projects</div>
+          <div class="timeline">
+            <div class="item">
+              <h4>Bone Tumor Detection using X-Ray Images</h4>
+              <div class="meta">June 2025 – Sept 2025 • Python, OpenCV, Keras, scikit-learn, Tkinter, NumPy, Matplotlib</div>
+              <ul class="small muted">
+                <li>Designed and trained a CNN classifier to detect and classify bone tumors from X-ray images.</li>
+                <li>Built a Tkinter-based GUI for real-time image analysis and diagnostic reporting.</li>
+                <li>Achieved improved detection accuracy and reduced false negatives compared to baseline manual review.</li>
+              </ul>
+            </div>
+
+            <div class="item">
+              <h4>Working Model of a Domestic Refrigerator</h4>
+              <div class="meta">Nov 2022 – Apr 2023 • Mechanical Systems, Refrigeration Tools</div>
+              <ul class="small muted">
+                <li>Constructed a functional prototype demonstrating refrigeration cycle and cooling efficiency.</li>
+                <li>Handled refrigerant charging, leak detection, calibration, and performance testing.</li>
+                <li>Showcased the model at a diploma exhibition with positive feedback on design and function.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="card" id="education" style="margin-bottom:14px">
+          <div class="sub-title">Education</div>
+          <div class="edu-list">
+            <div class="edu">
+              <div class="left">Neil Gogte Institute of Technology, Boduppal</div>
+              <div class="right">B.E. — Computer Science & Engineering (AI & ML) • 2022–2026 • CGPA: 8.0</div>
+            </div>
+            <div class="edu">
+              <div class="left">Govt. Polytechnic College, Medchal</div>
+              <div class="right">Diploma in Mechanical Engineering • 2019–2023 • CGPA: 9.09</div>
+            </div>
+            <div class="edu">
+              <div class="left">T.R.R. High School, Meerpet</div>
+              <div class="right">Secondary School Certificate (10th) • 2019–2020 • CGPA: 10.0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: sidebar -->
+      <aside>
+        <div class="card contact-card" id="contact" aria-labelledby="contactheading">
+          <div class="sub-title">Contact Me</div>
+          <div class="small muted">I’m available for internships, collaboration, and entry-level roles in ML & software development.</div>
+
+          <div style="margin-top:10px">
+            <div class="small muted">Email</div>
+            <a href="mailto:sairamajimeera@gmail.com">sairamajimeera@gmail.com</a>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small muted">Phone</div>
+            <a href="tel:+917893417414">+91 78934 17414</a>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small muted">Profiles</div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <a class="link-inline" href="https://linkedin.com/in/ajimeera-sai-ram" target="_blank">LinkedIn</a>
+              <span class="muted">•</span>
+              <a class="link-inline" href="https://github.com/ajimeera" target="_blank">GitHub</a>
+              <span class="muted">•</span>
+              <a class="link-inline" href="https://www.behance.net/" target="_blank">Portfolio</a>
+            </div>
+          </div>
+
+          <form style="width:100%;margin-top:12px" onsubmit="sendMail(event)">
+            <label class="small muted">Send a message</label>
+            <input id="name" type="text" placeholder="Your name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-top:8px;background:transparent;color:inherit">
+            <input id="email" type="email" placeholder="Your email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-top:8px;background:transparent;color:inherit">
+            <textarea id="message" rows="4" placeholder="Your message" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-top:8px;background:transparent;color:inherit"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit" style="flex:1">Send</button>
+              <a class="btn ghost" href="sai_ram_resume.pdf" download style="padding:10px 12px">Resume</a>
+            </div>
+            <div id="formStatus" style="margin-top:8px;color:var(--muted);font-size:0.9rem"></div>
+          </form>
+        </div>
+
+        <!-- quick skills card -->
+        <div class="card" style="margin-top:14px">
+          <div class="sub-title">Top Skills</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <div class="small"><strong>Languages:</strong> Java, C++ (C++8), SQL</div>
+            <div class="small"><strong>Frontend:</strong> HTML5, CSS3</div>
+            <div class="small"><strong>ML & Tools:</strong> Python (OpenCV, Keras), scikit-learn, NumPy</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="small muted">© Ajimeera Sai Ram • Built with ❤️ • Designed for clarity & speed</div>
+    </footer>
+  </div>
+
+  <script>
+    // Quick client-side "send" behavior (non-server). Uses mailto as fallback.
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if(!name||!email||!msg){ status.textContent = 'Please complete all fields.'; return; }
+
+      // Attempt to open the user's email client with pre-filled content
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\\nEmail: ' + email + '\\n\\nMessage:\\n' + msg
+      );
+      const mailto = 'mailto:sairamajimeera@gmail.com?subject='+subject+'&body='+body;
+      window.location.href = mailto;
+
+      status.textContent = 'Opening your email client to send the message...';
+      setTimeout(()=>{ status.textContent = 'If your email client did not open, please email directly to sairamajimeera@gmail.com'; }, 2500);
+    }
+  </script>
+</body>
+</html>
